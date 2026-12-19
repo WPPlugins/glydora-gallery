@@ -1,0 +1,659 @@
+/* ==========================================================================
+   Glydora - Frontend Styles
+   ========================================================================== */
+
+/* ==========================================================================
+   1. MASONRY LAYOUT
+   ========================================================================== */
+.glydora-horizontal-gallery {
+  column-count: var(--glydora-cols, 4);
+  column-gap: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Responsive columns for Masonry */
+@media (max-width: 1200px) {
+  .glydora-horizontal-gallery {
+    column-count: 3;
+  }
+}
+@media (max-width: 768px) {
+  .glydora-horizontal-gallery {
+    column-count: 2;
+  }
+}
+@media (max-width: 480px) {
+  .glydora-horizontal-gallery {
+    column-count: 1;
+  }
+}
+
+/* Masonry Item */
+.glydora-horizontal-gallery .glydora-item,
+.glydora-item {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 16px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+  position: relative;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+.glydora-horizontal-gallery .glydora-item:last-child {
+  margin-bottom: 16px;
+}
+
+/* Natural aspect ratio & proportions preserved for Masonry */
+.glydora-horizontal-gallery .glydora-item img,
+.glydora-horizontal-gallery .glydora-item video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.glydora-horizontal-gallery .glydora-item:hover img,
+.glydora-horizontal-gallery .glydora-item:hover video {
+  transform: scale(1.04);
+}
+
+/* Explicitly disable theme hover overlays and plus icon pseudo-elements */
+.glydora-item::after,
+.glydora-item::before,
+.glydora-item:hover::after,
+.glydora-item:hover::before,
+.glydora-item:focus::after,
+.glydora-item:focus::before,
+.glydora-horizontal-gallery .glydora-item::after,
+.glydora-horizontal-gallery .glydora-item::before,
+.glydora-horizontal-gallery .glydora-item:hover::after,
+.glydora-horizontal-gallery .glydora-item:hover::before,
+.glydora-slide-masonry .glydora-item::after,
+.glydora-slide-masonry .glydora-item::before,
+.glydora-slide-masonry .glydora-item:hover::after,
+.glydora-slide-masonry .glydora-item:hover::before,
+.glydora-slide-grid .glydora-item::after,
+.glydora-slide-grid .glydora-item::before,
+.glydora-slide-grid .glydora-item:hover::after,
+.glydora-slide-grid .glydora-item:hover::before,
+.glydora-grid-layout .glydora-item::after,
+.glydora-grid-layout .glydora-item::before,
+.glydora-grid-layout .glydora-item:hover::after,
+.glydora-grid-layout .glydora-item:hover::before,
+.glydora-slider-layout .glydora-item::after,
+.glydora-slider-layout .glydora-item::before,
+.glydora-slider-layout .glydora-item:hover::after,
+.glydora-slider-layout .glydora-item:hover::before,
+.glydora-gallery-wrapper a::before,
+.glydora-gallery-wrapper a::after,
+.glydora-gallery-wrapper a:hover::before,
+.glydora-gallery-wrapper a:hover::after,
+.glydora-horizontal-gallery a::before,
+.glydora-horizontal-gallery a::after,
+.glydora-horizontal-gallery a:hover::before,
+.glydora-horizontal-gallery a:hover::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* ==========================================================================
+   2. UNIFORM GRID LAYOUT
+   ========================================================================== */
+.glydora-gallery-wrapper.glydora-grid-layout {
+  width: 100%;
+  margin: 20px 0;
+  box-sizing: border-box;
+}
+
+.glydora-uniform-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--glydora-cols, 4), 1fr);
+  gap: var(--glydora-gap, 16px);
+  width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .glydora-uniform-grid {
+    grid-template-columns: repeat(min(var(--glydora-cols, 4), 4), 1fr);
+  }
+}
+@media (max-width: 992px) {
+  .glydora-uniform-grid {
+    grid-template-columns: repeat(min(var(--glydora-cols, 4), 3), 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .glydora-uniform-grid {
+    grid-template-columns: repeat(min(var(--glydora-cols, 4), 2), 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .glydora-uniform-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glydora-grid-layout .glydora-item,
+.glydora-slider-layout .glydora-item {
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.glydora-grid-item {
+  aspect-ratio: var(--glydora-aspect, 4 / 3);
+  display: block;
+  margin-bottom: 0;
+}
+
+.glydora-grid-item img,
+.glydora-grid-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--glydora-fit, cover);
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.glydora-grid-item[data-fit="contain"],
+.glydora-slider-item[data-fit="contain"] {
+  background: #ffffff;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.glydora-grid-item[data-fit="contain"] img,
+.glydora-slider-item[data-fit="contain"] img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+
+.glydora-grid-item[data-fit="scale-down"] img,
+.glydora-slider-item[data-fit="scale-down"] img {
+  object-fit: scale-down;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   3. SLIDER & GRID-SLIDER LAYOUT
+   ========================================================================== */
+.glydora-gallery-wrapper.glydora-slider-layout {
+  width: 100%;
+  margin: 20px 0;
+  box-sizing: border-box;
+}
+
+.glydora-slider-layout .glydora-slider-container {
+  width: 100%;
+  position: relative;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+
+.glydora-native-track,
+.glydora-slider-layout .glydora-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.glydora-native-track .glydora-item-slide,
+.glydora-slider-layout .glydora-slide {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* ==========================================================================
+   Multi-item Slider Pages (Masonry Slider & Uniform Slider)
+   ========================================================================== */
+.glydora-slide-page {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+.glydora-gallery-wrapper.glydora-slider-layout.glydora-grid-slider-mode .glydora-slider-track {
+  align-items: flex-start !important;
+}
+
+.glydora-gallery-wrapper.glydora-slider-layout.glydora-grid-slider-mode .glydora-slide {
+  height: auto !important;
+  overflow: visible;
+}
+
+/* 1. MASONRY SLIDER & JUSTIFIED MASONRY GRID (Uniform Flush Edges, Natural Aspect Ratios) */
+.glydora-slide-masonry,
+.glydora-horizontal-gallery.glydora-justified-ready {
+  display: flex;
+  flex-direction: column;
+  gap: var(--glydora-gap, 16px);
+  width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  box-sizing: border-box;
+}
+
+.glydora-masonry-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--glydora-gap, 16px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.glydora-masonry-row .glydora-item {
+  display: block;
+  flex: 1 1 0%;
+  width: auto;
+  height: 100%;
+  margin: 0 !important;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.glydora-masonry-row .glydora-item img,
+.glydora-masonry-row .glydora-item video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.glydora-masonry-row .glydora-item:hover img,
+.glydora-masonry-row .glydora-item:hover video {
+  transform: scale(1.04);
+}
+
+/* 2. UNIFORM SLIDER (Strict Aligned Rows & Equal Aspect Ratio Matrix) */
+.glydora-slide-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--glydora-cols, 4), 1fr);
+  grid-auto-rows: 1fr;
+  gap: var(--glydora-gap, 16px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .glydora-slide-grid {
+    grid-template-columns: repeat(min(var(--glydora-cols, 4), 4), 1fr);
+  }
+}
+@media (max-width: 992px) {
+  .glydora-slide-grid {
+    grid-template-columns: repeat(min(var(--glydora-cols, 4), 3), 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .glydora-slide-grid {
+    grid-template-columns: repeat(min(var(--glydora-cols, 4), 2), 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .glydora-slide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glydora-slide-grid .glydora-item,
+.glydora-slider-item {
+  aspect-ratio: var(--glydora-aspect, 4 / 3);
+  display: flex;
+  width: 100%;
+  height: 100%;
+  margin-bottom: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #eef0f3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.glydora-slide-grid .glydora-item img,
+.glydora-slide-grid .glydora-item video,
+.glydora-slider-item img,
+.glydora-slider-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--glydora-fit, cover);
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.glydora-slide-grid .glydora-item:hover img,
+.glydora-slide-grid .glydora-item:hover video,
+.glydora-slider-item:hover img,
+.glydora-slider-item:hover video {
+  transform: scale(1.04);
+}
+
+.glydora-item-slide {
+  height: auto;
+  display: flex;
+}
+
+/* Navigation Arrows */
+.glydora-slider-layout .glydora-arrow-prev,
+.glydora-slider-layout .glydora-arrow-next,
+.glydora-native-nav {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: all 0.25s ease;
+  top: calc(50% - 18px);
+  z-index: 10;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.glydora-slider-layout .glydora-arrow-prev:after {
+  content: "‹";
+  font-size: 26px;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  color: #111;
+}
+
+.glydora-slider-layout .glydora-arrow-next:after {
+  content: "›";
+  font-size: 26px;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  color: #111;
+}
+
+.glydora-slider-layout .glydora-arrow-prev:hover,
+.glydora-slider-layout .glydora-arrow-next:hover {
+  background: #000;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.glydora-slider-layout .glydora-arrow-prev:hover:after,
+.glydora-slider-layout .glydora-arrow-next:hover:after {
+  color: #fff;
+}
+
+.glydora-slider-layout .glydora-arrow-prev {
+  left: 10px;
+}
+
+.glydora-slider-layout .glydora-arrow-next {
+  right: 10px;
+}
+
+.glydora-nav-disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+}
+
+/* Pagination Dots */
+.glydora-slider-layout .glydora-dots,
+.glydora-native-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+}
+
+.glydora-native-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #bbb;
+  opacity: 0.7;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.glydora-native-dot.active {
+  background: #2271b1;
+  opacity: 1;
+  width: 24px;
+  border-radius: 5px;
+}
+
+/* Video Wrapper & Play Icon */
+.glydora-video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.glydora-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.glydora-play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 0 8px 14px;
+  border-color: transparent transparent transparent #fff;
+}
+
+/* ==========================================================================
+   4. NATIVE LIGHTBOX STYLES (Zero Dependencies)
+   ========================================================================== */
+body.glydora-lb-open {
+  overflow: hidden !important;
+}
+
+.glydora-lb-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 999999;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  flex-direction: column;
+}
+
+.glydora-lb-overlay.glydora-lb-active {
+  display: flex;
+  opacity: 1;
+}
+
+.glydora-lb-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  color: #eee;
+  font-size: 14px;
+  z-index: 10;
+}
+
+.glydora-lb-counter {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.glydora-lb-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 38px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.glydora-lb-close:hover {
+  color: #ff5252;
+  transform: scale(1.15);
+}
+
+.glydora-lb-stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(100% - 70px);
+  padding: 10px 60px 30px;
+  box-sizing: border-box;
+}
+
+.glydora-lb-content {
+  max-width: 90vw;
+  max-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glydora-lb-media {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+  animation: glydoraFadeScale 0.25s ease;
+}
+
+@keyframes glydoraFadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.glydora-lb-video {
+  width: 80vw;
+  max-width: 960px;
+  background: #000;
+}
+
+.glydora-lb-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+  z-index: 20;
+}
+
+.glydora-lb-nav:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.glydora-lb-prev {
+  left: 16px;
+}
+
+.glydora-lb-next {
+  right: 16px;
+}
+
+@media (max-width: 768px) {
+  .glydora-lb-stage {
+    padding: 10px 15px 20px;
+  }
+  .glydora-lb-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 16px;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .glydora-lb-prev {
+    left: 8px;
+  }
+  .glydora-lb-next {
+    right: 8px;
+  }
+}
